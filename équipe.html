@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINMAX - Équipe / Parrainage</title>
+
+<!-- CSS intégré -->
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f9f9f9;
+  margin-bottom: 100px; /* espace pour menu fixe */
+}
+h2 { text-align: center; margin-bottom: 20px; }
+
+.parrainageContainer {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+.codeBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.codeInput {
+  flex: 1;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.copyButton {
+  margin-left: 10px;
+  padding: 10px 15px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copyButton:hover { background: #0069d9; }
+
+.filleulsContainer {
+  max-height: 50vh;
+  overflow-y: auto;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.filleulItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+.filleulItem:last-child { border-bottom: none; }
+
+.menuFixe {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  padding: 10px 0;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+.boutonMenu { text-align: center; cursor: pointer; font-size: 14px; }
+</style>
+
+<!-- Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+
+</head>
+<body>
+
+<h2>Parrainage & Équipe</h2>
+
+<div class="parrainageContainer">
+  <div class="codeBox">
+    <input class="codeInput" id="codeParrain" value="CODE12345" readonly>
+    <button class="copyButton" onclick="copier('codeParrain')">Copier</button>
+  </div>
+  <div class="codeBox">
+    <input class="codeInput" id="lienParrain" value="https://gainmax.site?ref=CODE12345" readonly>
+    <button class="copyButton" onclick="copier('lienParrain')">Copier</button>
+  </div>
+</div>
+
+<h3>Liste de vos filleuls</h3>
+<div class="filleulsContainer" id="filleulsContainer">
+  <!-- Les filleuls seront ajoutés par JS -->
+</div>
+
+<!-- Menu fixe en bas -->
+<div class="menuFixe">
+  <div class="boutonMenu" onclick="window.location.href='accueil.html'">🏠<br>Accueil</div>
+  <div class="boutonMenu" onclick="window.location.href='produit.html'">📦<br>Produit</div>
+  <div class="boutonMenu" onclick="window.location.href='equipe.html'">👥<br>Équipe</div>
+  <div class="boutonMenu" onclick="window.location.href='moi.html'">👤<br>Moi</div>
+</div>
+
+<!-- JS intégré -->
+<script>
+const SUPABASE_URL = "https://bokfeyyczhzreolydjly.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJva2ZleXljemh6cmVvbHlkamx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODgzMDksImV4cCI6MjA4Njc2NDMwOX0.V18FDSX7pLukL8xcqLz1SiCuwSNZnus-RXQoVyJ9LUs";
+
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Simuler l'utilisateur connecté
+const userId = 1;
+
+// Fonction copier le code / lien
+function copier(id) {
+  const input = document.getElementById(id);
+  input.select();
+  input.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  alert("Copié : " + input.value);
+}
+
+// Afficher les filleuls
+async function chargerFilleuls() {
+  // Récupérer depuis Supabase
+  const { data, error } = await supabase
+    .from('filleuls')
+    .select('numero, revenu')
+    .eq('parrain_id', userId);
+
+  const container = document.getElementById('filleulsContainer');
+  container.innerHTML = "";
+
+  if(error) { container.innerHTML = "<p>Erreur : " + error.message + "</p>"; return; }
+  if(!data || data.length === 0) { container.innerHTML = "<p>Aucun filleul pour le moment.</p>"; return; }
+
+  data.forEach(f => {
+    // Masquer partiellement le numéro
+    const masque = f.numero.slice(0,3) + '****' + f.numero.slice(-2);
+    const div = document.createElement('div');
+    div.className = 'filleulItem';
+    div.innerHTML = `<span>${masque}</span><span>${f.revenu} FCFA</span>`;
+    container.appendChild(div);
+  });
+}
+
+chargerFilleuls();
+</script>
+
+</body>
+</html>

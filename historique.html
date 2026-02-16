@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Historique</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+.header{
+    background:#ff9800;
+    color:#fff;
+    padding:15px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+.container{
+    padding:15px;
+}
+.tabs{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+.tabs button{
+    flex:1;
+    margin:0 5px;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    background:#ddd;
+    font-size:14px;
+    cursor:pointer;
+}
+.tabs button.active{
+    background:#ff9800;
+    color:#fff;
+}
+.card{
+    background:#fff;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.card .row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin:5px 0;
+}
+.status{
+    font-weight:bold;
+}
+.success{color:green;}
+.pending{color:orange;}
+.failed{color:red;}
+
+.back{
+    text-align:center;
+    margin-top:15px;
+}
+.back a{
+    text-decoration:none;
+    color:#ff9800;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Historique</div>
+
+<div class="container">
+
+    <div class="tabs">
+        <button id="btnRecharge" class="active" onclick="showType('recharge')">Recharge</button>
+        <button id="btnRetrait" onclick="showType('retrait')">Retrait</button>
+        <button id="btnInvest" onclick="showType('invest')">Investissement</button>
+    </div>
+
+    <div id="historyList"></div>
+
+    <div class="back">
+        <a href="moi.html">← Retour</a>
+    </div>
+
+</div>
+
+<script>
+const data = {
+    recharge:[
+        {date:"2025-02-10", montant:10000, statut:"Validé"},
+        {date:"2025-02-12", montant:5000, statut:"En attente"}
+    ],
+    retrait:[
+        {date:"2025-02-13", montant:3000, statut:"Validé"},
+        {date:"2025-02-14", montant:8000, statut:"Refusé"}
+    ],
+    invest:[
+        {date:"2025-02-11", plan:"VIP 1", montant:5000, statut:"Actif"},
+        {date:"2025-02-15", plan:"VIP 2", montant:10000, statut:"Actif"}
+    ]
+};
+
+function showType(type){
+    document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+    document.getElementById(
+        type==="recharge"?"btnRecharge":type==="retrait"?"btnRetrait":"btnInvest"
+    ).classList.add("active");
+
+    const container=document.getElementById("historyList");
+    container.innerHTML="";
+
+    data[type].forEach(item=>{
+        let statusClass="pending";
+        if(item.statut==="Validé" || item.statut==="Actif") statusClass="success";
+        if(item.statut==="Refusé") statusClass="failed";
+
+        container.innerHTML+=`
+        <div class="card">
+            <div class="row"><span>Date</span><span>${item.date}</span></div>
+            ${item.plan?`<div class="row"><span>Plan</span><span>${item.plan}</span></div>`:""}
+            <div class="row"><span>Montant</span><span>${item.montant} FCFA</span></div>
+            <div class="row status ${statusClass}">${item.statut}</div>
+        </div>`;
+    });
+}
+
+showType("recharge");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINMAX - Connexion</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+h2 { text-align: center; margin-bottom: 20px; }
+.formContainer { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+.formGroup { margin-bottom: 15px; display: flex; flex-direction: column; }
+label { margin-bottom: 5px; font-weight: bold; }
+input { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+button { padding: 12px; background-color: #007bff; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+button:hover { background-color: #0069d9; }
+.signupLink { margin-top: 10px; font-size: 14px; text-align: center; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+</head>
+<body>
+
+<h2>Connexion</h2>
+<div class="formContainer">
+  <div class="formGroup">
+    <label>Code pays</label>
+    <input type="text" id="codePays" value="+226">
+  </div>
+  <div class="formGroup">
+    <label>Numéro de téléphone</label>
+    <input type="text" id="numero">
+  </div>
+  <div class="formGroup">
+    <label>Mot de passe</label>
+    <input type="password" id="motdepasse">
+  </div>
+  <button id="btnConnexion">Connexion</button>
+  <div class="signupLink">Pas encore inscrit ? <a href="inscription.html">S'inscrire</a></div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://bokfeyyczhzreolydjly.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJva2ZleXljemh6cmVvbHlkamx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODgzMDksImV4cCI6MjA4Njc2NDMwOX0.V18FDSX7pLukL8xcqLz1SiCuwSNZnus-RXQoVyJ9LUs";
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+document.getElementById('btnConnexion').addEventListener('click', async () => {
+  const code = document.getElementById('codePays').value;
+  const numero = document.getElementById('numero').value;
+  const mdp = document.getElementById('motdepasse').value;
+
+  if(!numero || !mdp) { alert('Veuillez remplir tous les champs'); return; }
+
+  const { data, error } = await supabase.from('users')
+    .select('*')
+    .eq('numero', numero)
+    .eq('code_pays', code)
+    .eq('motdepasse', mdp)
+    .single();
+
+  if(error || !data) { alert('Numéro ou mot de passe incorrect'); return; }
+  alert('Connexion réussie !');
+  window.location.href = 'accueil.html';
+});
+</script>
+
+</body>
+</html>

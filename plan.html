@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Détails du Plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f2f2;
+}
+.header{
+    background:#ff9800;
+    color:#fff;
+    padding:15px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+.container{
+    padding:15px;
+}
+.card{
+    background:#fff;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+.card h2{
+    margin-top:0;
+    color:#ff9800;
+}
+.info{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+    font-size:15px;
+}
+.info span{
+    font-weight:bold;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#ff9800;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#e68900;
+}
+.note{
+    font-size:13px;
+    color:#555;
+    margin-top:10px;
+    text-align:center;
+}
+.back{
+    margin-top:15px;
+    text-align:center;
+}
+.back a{
+    text-decoration:none;
+    color:#ff9800;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Détails du Plan</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2 id="planName">Plan</h2>
+
+        <div class="info">
+            <div>Prix :</div>
+            <span id="planPrice">0 FCFA</span>
+        </div>
+
+        <div class="info">
+            <div>Durée :</div>
+            <span id="planDuration">0 jours</span>
+        </div>
+
+        <div class="info">
+            <div>Gain journalier :</div>
+            <span id="planDaily">0 FCFA</span>
+        </div>
+
+        <div class="info">
+            <div>Gain total :</div>
+            <span id="planTotal">0 FCFA</span>
+        </div>
+
+        <button onclick="investir()">Investir maintenant</button>
+
+        <div class="note">
+            Le gain est crédité automatiquement chaque jour.
+        </div>
+    </div>
+
+    <div class="back">
+        <a href="produit.html">← Retour aux plans</a>
+    </div>
+
+</div>
+
+<script>
+/* LISTE DES PLANS */
+const plans = {
+    VIP1:{
+        nom:"VIP 1",
+        prix:5000,
+        duree:30,
+        journalier:300
+    },
+    VIP2:{
+        nom:"VIP 2",
+        prix:10000,
+        duree:30,
+        journalier:700
+    },
+    VIP3:{
+        nom:"VIP 3",
+        prix:20000,
+        duree:30,
+        journalier:1500
+    },
+    VIP4:{
+        nom:"VIP 4",
+        prix:50000,
+        duree:30,
+        journalier:4000
+    }
+};
+
+/* RÉCUPÉRATION DU PLAN DEPUIS L'URL */
+const params = new URLSearchParams(window.location.search);
+const planKey = params.get("plan");
+
+if(plans[planKey]){
+    const p = plans[planKey];
+    document.getElementById("planName").innerText = p.nom;
+    document.getElementById("planPrice").innerText = p.prix+" FCFA";
+    document.getElementById("planDuration").innerText = p.duree+" jours";
+    document.getElementById("planDaily").innerText = p.journalier+" FCFA";
+    document.getElementById("planTotal").innerText = (p.journalier*p.duree)+" FCFA";
+}else{
+    alert("Plan introuvable");
+    window.location.href="produit.html";
+}
+
+/* INVESTIR */
+function investir(){
+    alert("Demande d'investissement envoyée.\nVeuillez recharger votre compte si nécessaire.");
+    window.location.href="recharge.html";
+}
+</script>
+
+</body>
+</html>

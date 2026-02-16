@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINMAX - Inscription</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+h2 { text-align: center; margin-bottom: 20px; }
+.formContainer { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+.formGroup { margin-bottom: 15px; display: flex; flex-direction: column; }
+label { margin-bottom: 5px; font-weight: bold; }
+input, select { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+button { padding: 12px; background-color: #007bff; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+button:hover { background-color: #0069d9; }
+.loginLink { margin-top: 10px; font-size: 14px; text-align: center; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+</head>
+<body>
+
+<h2>Inscription</h2>
+
+<div class="formContainer">
+  <div class="formGroup">
+    <label>Pays</label>
+    <select id="pays">
+      <option value="Burkina Faso" data-code="+226">Burkina Faso</option>
+      <option value="Côte d'Ivoire" data-code="+225">Côte d'Ivoire</option>
+      <option value="Mali" data-code="+223">Mali</option>
+      <option value="Sénégal" data-code="+221">Sénégal</option>
+      <option value="Togo" data-code="+228">Togo</option>
+      <option value="Benin" data-code="+229">Bénin</option>
+      <option value="Ghana" data-code="+233">Ghana</option>
+    </select>
+  </div>
+  <div class="formGroup">
+    <label>Code pays</label>
+    <input type="text" id="codePays" readonly value="+226">
+  </div>
+  <div class="formGroup">
+    <label>Numéro de téléphone</label>
+    <input type="text" id="numero">
+  </div>
+  <div class="formGroup">
+    <label>Surnom</label>
+    <input type="text" id="surnom">
+  </div>
+  <div class="formGroup">
+    <label>Email</label>
+    <input type="email" id="email">
+  </div>
+  <div class="formGroup">
+    <label>Mot de passe</label>
+    <input type="password" id="motdepasse">
+  </div>
+  <button id="btnInscrire">S'inscrire</button>
+  <div class="loginLink">Déjà un compte ? <a href="connexion.html">Connexion</a></div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://bokfeyyczhzreolydjly.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJva2ZleXljemh6cmVvbHlkamx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODgzMDksImV4cCI6MjA4Njc2NDMwOX0.V18FDSX7pLukL8xcqLz1SiCuwSNZnus-RXQoVyJ9LUs";
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const paysSelect = document.getElementById('pays');
+const codeInput = document.getElementById('codePays');
+
+paysSelect.addEventListener('change', () => {
+  const option = paysSelect.options[paysSelect.selectedIndex];
+  codeInput.value = option.dataset.code;
+});
+
+document.getElementById('btnInscrire').addEventListener('click', async () => {
+  const pays = paysSelect.value;
+  const code = codeInput.value;
+  const numero = document.getElementById('numero').value;
+  const surnom = document.getElementById('surnom').value;
+  const email = document.getElementById('email').value;
+  const mdp = document.getElementById('motdepasse').value;
+  const codeParrain = 'CODE' + Math.floor(Math.random()*100000);
+
+  if(!numero || !surnom || !email || !mdp) { alert('Veuillez remplir tous les champs'); return; }
+
+  const { data, error } = await supabase.from('users').insert([{
+    pays, code_pays: code, numero, surnom, email, motdepasse: mdp, code_parrain: codeParrain, solde: 1000
+  }]);
+
+  if(error) { alert('Erreur : ' + error.message); return; }
+  alert('Inscription réussie !');
+  window.location.href = 'accueil.html';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINMAX - Accueil</title>
+
+<!-- CSS intégré -->
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f9f9f9;
+  margin-bottom: 100px; /* espace pour menu fixe */
+}
+h2 { text-align: center; margin-bottom: 20px; }
+.soldeContainer {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.soldeValue {
+  font-size: 24px;
+  font-weight: bold;
+}
+.boutonsContainer {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+.boutonAction {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #ff8c00;
+  color: #fff;
+  transition: 0.2s;
+}
+.boutonAction:hover { background-color: #e07b00; }
+.menuFixe {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  padding: 10px 0;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+.boutonMenu {
+  text-align: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+</style>
+
+<!-- Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+
+</head>
+<body>
+
+<h2>Bienvenue sur GAINMAX</h2>
+
+<!-- Solde utilisateur -->
+<div class="soldeContainer">
+  <div>Solde :</div>
+  <div class="soldeValue" id="solde">1000 FCFA</div> <!-- Nouveau utilisateur démarre avec 1000 -->
+</div>
+
+<!-- Boutons Recharger / Retirer / Assistance -->
+<div class="boutonsContainer">
+  <button class="boutonAction" id="btnRecharge">Recharger</button>
+  <button class="boutonAction" id="btnRetirer">Retirer</button>
+  <button class="boutonAction" id="btnAssistance">Assistance</button>
+</div>
+
+<!-- Menu fixe en bas -->
+<div class="menuFixe">
+  <div class="boutonMenu" onclick="window.location.href='accueil.html'">🏠<br>Accueil</div>
+  <div class="boutonMenu" onclick="window.location.href='produit.html'">📦<br>Produit</div>
+  <div class="boutonMenu" onclick="window.location.href='equipe.html'">👥<br>Équipe</div>
+  <div class="boutonMenu" onclick="window.location.href='moi.html'">👤<br>Moi</div>
+</div>
+
+<!-- JS intégré -->
+<script>
+  // Configuration Supabase
+  const SUPABASE_URL = "https://bokfeyyczhzreolydjly.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJva2ZleXljemh6cmVvbHlkamx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODgzMDksImV4cCI6MjA4Njc2NDMwOX0.V18FDSX7pLukL8xcqLz1SiCuwSNZnus-RXQoVyJ9LUs";
+
+  const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Sélection des boutons
+  const btnRecharge = document.getElementById('btnRecharge');
+  const btnRetirer = document.getElementById('btnRetirer');
+  const btnAssistance = document.getElementById('btnAssistance');
+  const soldeElem = document.getElementById('solde');
+
+  // Simuler l'ID utilisateur connecté pour test
+  const userId = 1; // à remplacer par l'utilisateur réel après connexion
+
+  // Recharge
+  btnRecharge.addEventListener('click', async () => {
+    let montant = prompt("Entrez le montant à recharger (FCFA) :");
+    if(!montant || isNaN(montant)) { alert("Montant invalide !"); return; }
+    
+    let codeOTP = prompt("Entrez le code OTP reçu après paiement :");
+    if(!codeOTP) { alert("OTP requis !"); return; }
+
+    // Enregistrer dans Supabase
+    const { data, error } = await supabase
+      .from('recharges')
+      .insert([{ user_id: userId, montant: parseInt(montant), otp: codeOTP, statut: 'en_attente', date: new Date() }]);
+
+    if(error) { alert("Erreur lors de la recharge : " + error.message); return; }
+
+    alert("Recharge enregistrée ! En attente de validation.");
+
+    // Chrono de 10 minutes
+    let chrono = 10 * 60; // secondes
+    const interval = setInterval(() => {
+      let minutes = Math.floor(chrono / 60);
+      let secondes = chrono % 60;
+      document.title = `⏳ Recharge en cours ${minutes}:${secondes}`;
+      chrono--;
+      if(chrono < 0) { clearInterval(interval); document.title = "GAINMAX - Accueil"; alert("Recharge expirée !"); }
+    }, 1000);
+  });
+
+  // Retrait
+  btnRetirer.addEventListener('click', async () => {
+    let montant = prompt("Entrez le montant à retirer (FCFA) :");
+    if(!montant || isNaN(montant)) { alert("Montant invalide !"); return; }
+
+    let numero = prompt("Entrez votre numéro bancaire :");
+    if(!numero) { alert("Numéro requis !"); return; }
+
+    const { data, error } = await supabase
+      .from('retraits')
+      .insert([{ user_id: userId, montant: parseInt(montant), numero: numero, statut: 'en_attente', date: new Date() }]);
+
+    if(error) { alert("Erreur lors du retrait : " + error.message); return; }
+
+    alert("Demande de retrait soumise avec succès !");
+  });
+
+  // Assistance
+  btnAssistance.addEventListener('click', () => {
+    window.location.href = "assistance.html";
+  });
+
+</script>
+
+</body>
+</html>

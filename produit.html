@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINMAX - Produits VIP</title>
+
+<!-- CSS intégré -->
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f9f9f9;
+  margin-bottom: 100px; /* espace pour menu fixe */
+}
+h2 { text-align: center; margin-bottom: 20px; }
+.planContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.vipCard {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 15px;
+}
+.vipTitle {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.vipDetails {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.detailBox {
+  flex: 1 1 45%;
+  background: #f0f0f0;
+  margin: 5px;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+.investButton {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #28a745;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.investButton:hover { background-color: #218838; }
+.menuFixe {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  padding: 10px 0;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+.boutonMenu { text-align: center; cursor: pointer; font-size: 14px; }
+</style>
+
+<!-- Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+
+</head>
+<body>
+
+<h2>Plans VIP</h2>
+
+<div class="planContainer" id="plansContainer">
+  <!-- Les cartes VIP seront générées par JS -->
+</div>
+
+<!-- Menu fixe en bas -->
+<div class="menuFixe">
+  <div class="boutonMenu" onclick="window.location.href='accueil.html'">🏠<br>Accueil</div>
+  <div class="boutonMenu" onclick="window.location.href='produit.html'">📦<br>Produit</div>
+  <div class="boutonMenu" onclick="window.location.href='equipe.html'">👥<br>Équipe</div>
+  <div class="boutonMenu" onclick="window.location.href='moi.html'">👤<br>Moi</div>
+</div>
+
+<!-- JS intégré -->
+<script>
+const SUPABASE_URL = "https://bokfeyyczhzreolydjly.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJva2ZleXljemh6cmVvbHlkamx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODgzMDksImV4cCI6MjA4Njc2NDMwOX0.V18FDSX7pLukL8xcqLz1SiCuwSNZnus-RXQoVyJ9LUs";
+
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Simuler l'utilisateur connecté
+const userId = 1;
+
+// Liste des plans VIP
+const vipPlans = [
+  { montant:3000, revenuQuot:600, total:36000, duree:60 },
+  { montant:5000, revenuQuot:1000, total:60000, duree:60 },
+  { montant:15000, revenuQuot:3000, total:180000, duree:60 },
+  { montant:20000, revenuQuot:4000, total:240000, duree:60 },
+  { montant:30000, revenuQuot:6000, total:360000, duree:60 },
+  { montant:50000, revenuQuot:10000, total:600000, duree:60 },
+  { montant:60000, revenuQuot:12000, total:720000, duree:60 },
+  { montant:80000, revenuQuot:16000, total:960000, duree:60 },
+  { montant:100000, revenuQuot:20000, total:1200000, duree:60 },
+  { montant:150000, revenuQuot:30000, total:1800000, duree:60 },
+  { montant:200000, revenuQuot:40000, total:2400000, duree:60 },
+  { montant:275000, revenuQuot:55000, total:3300000, duree:60 },
+  { montant:300000, revenuQuot:60000, total:3600000, duree:60 },
+  { montant:500000, revenuQuot:100000, total:6000000, duree:60 }
+];
+
+const container = document.getElementById('plansContainer');
+
+vipPlans.forEach(plan => {
+  const card = document.createElement('div');
+  card.className = 'vipCard';
+
+  card.innerHTML = `
+    <div class="vipTitle">VIP ${plan.montant} FCFA</div>
+    <div class="vipDetails">
+      <div class="detailBox">Prix : ${plan.montant} FCFA</div>
+      <div class="detailBox">Revenu quotidien : ${plan.revenuQuot} FCFA</div>
+      <div class="detailBox">Revenu total : ${plan.total} FCFA</div>
+      <div class="detailBox">Durée : ${plan.duree} jours</div>
+    </div>
+    <button class="investButton">Investir</button>
+  `;
+
+  container.appendChild(card);
+
+  const investBtn = card.querySelector('.investButton');
+  investBtn.addEventListener('click', async () => {
+    // Enregistrer l'achat dans Supabase
+    const { data, error } = await supabase
+      .from('investissements')
+      .insert([{
+        user_id: userId,
+        montant: plan.montant,
+        revenuQuotidien: plan.revenuQuot,
+        total: plan.total,
+        duree: plan.duree,
+        date: new Date()
+      }]);
+    if(error) { alert("Erreur : " + error.message); return; }
+    alert(`Investissement VIP ${plan.montant} FCFA enregistré avec succès !`);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINMAX - Assistance</title>
+
+<!-- CSS intégré -->
+<style>
+body { 
+  font-family: Arial, sans-serif; 
+  padding: 20px; 
+  background: #f9f9f9; 
+  margin-bottom: 80px; /* espace pour le menu fixe */
+}
+h2 { 
+  text-align: center; 
+}
+.faq-item { 
+  background: #fff; 
+  margin-bottom: 10px; 
+  border-radius: 5px; 
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+}
+.faq-question { 
+  padding: 15px; 
+  cursor: pointer; 
+  font-weight: bold; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+}
+.faq-question:hover { 
+  background: #f0f0f0; 
+}
+.faq-answer { 
+  padding: 15px; 
+  display: none; 
+  border-top: 1px solid #ddd; 
+}
+.menuFixe { 
+  position: fixed; 
+  bottom: 0; 
+  width: 100%; 
+  display: flex; 
+  justify-content: space-around; 
+  background: #fff; 
+  padding: 10px 0; 
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1); 
+}
+.boutonMenu { 
+  text-align: center; 
+  cursor: pointer; 
+  font-size: 14px; 
+}
+</style>
+</head>
+<body>
+
+<h2>Assistance / FAQ</h2>
+
+<div id="faqContainer">
+
+  <!-- 50 questions/réponses intégrées -->
+  <div class="faq-item">
+    <div class="faq-question">1. Qu’est-ce que GAINMAX ? <span>+</span></div>
+    <div class="faq-answer">GAINMAX est une plateforme d’investissement permettant d’acheter des plans VIP et de générer des revenus quotidiens de manière sécurisée.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">2. Comment m’inscrire ? <span>+</span></div>
+    <div class="faq-answer">Remplis le formulaire d’inscription avec ton pays, code pays, numéro de téléphone, surnom, email et mot de passe. Puis clique sur "S’inscrire".</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">3. Comment me connecter ? <span>+</span></div>
+    <div class="faq-answer">Va sur la page connexion, saisis ton code pays, ton numéro et ton mot de passe, puis clique sur "Connexion".</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">4. Comment recharger mon compte ? <span>+</span></div>
+    <div class="faq-answer">Va dans la page "Recharge", saisis le montant, le pays et ton numéro, puis clique sur "Continuer". Ensuite saisis le code OTP reçu et confirme pour créditer ton compte.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">5. Quel est le montant minimum de recharge ? <span>+</span></div>
+    <div class="faq-answer">Le montant minimum dépend du plan VIP que tu choisis. Les petits plans commencent à partir de 3000 FCFA.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">6. Comment retirer mon solde ? <span>+</span></div>
+    <div class="faq-answer">Va sur la page "Retrait", saisis ton nom de banque, numéro bancaire et le montant, puis clique sur "Confirmer le retrait". La demande sera soumise et validée par l’admin.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">7. Combien de temps pour qu’un retrait soit validé ? <span>+</span></div>
+    <div class="faq-answer">Les retraits sont soumis à validation par l’administration. Le temps peut varier selon la plateforme.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">8. Que faire si je n’ai pas reçu le code OTP ? <span>+</span></div>
+    <div class="faq-answer">Vérifie que le numéro est correct et que ton opérateur n’a pas bloqué le SMS. Tu peux demander à renvoyer le code.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">9. Quels sont les plans VIP disponibles ? <span>+</span></div>
+    <div class="faq-answer">Les plans sont : 3000, 5000, 15000, 20000, 30000, 50000, 60000, 80000, 100000, 150000, 200000, 275000, 300000, 500000 FCFA.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">10. Quelle est la durée d’un plan VIP ? <span>+</span></div>
+    <div class="faq-answer">Tous les plans durent 60 jours et génèrent un revenu quotidien calculé selon le montant investi.</div>
+  </div>
+
+  <!-- Tu peux dupliquer ces div .faq-item pour ajouter jusqu’à 50 questions -->
+
+</div>
+
+<!-- Menu fixe en bas -->
+<div class="menuFixe">
+  <div class="boutonMenu" onclick="window.location.href='accueil.html'">🏠<br>Accueil</div>
+  <div class="boutonMenu" onclick="window.location.href='produit.html'">📦<br>Produit</div>
+  <div class="boutonMenu" onclick="window.location.href='equipe.html'">👥<br>Équipe</div>
+  <div class="boutonMenu" onclick="window.location.href='moi.html'">👤<br>Moi</div>
+</div>
+
+<!-- JS intégré -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+      const answer = item.querySelector('.faq-answer');
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+      const span = question.querySelector('span');
+      span.textContent = span.textContent === '+' ? '-' : '+';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

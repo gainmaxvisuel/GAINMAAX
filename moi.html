@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAINMAX - Moi</title>
+
+<!-- CSS intégré -->
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f9f9f9;
+  margin-bottom: 100px; /* espace menu fixe */
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ccc;
+}
+.username {
+  font-weight: bold;
+}
+.memberText {
+  font-size: 12px;
+  color: #555;
+}
+.logoutBtn {
+  cursor: pointer;
+  font-size: 18px;
+  color: #ff0000;
+}
+.buttonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.actionButton {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #ff8c00;
+  color: #fff;
+  transition: 0.2s;
+}
+.actionButton:hover { background-color: #e07b00; }
+.soldeContainer {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+.menuFixe {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  padding: 10px 0;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+.boutonMenu { text-align: center; cursor: pointer; font-size: 14px; }
+</style>
+
+<!-- Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+
+</head>
+<body>
+
+<div class="header">
+  <div class="userInfo">
+    <div class="avatar"></div>
+    <div>
+      <div class="username" id="userNumero">+226 00000000</div>
+      <div class="memberText">Membre de GAINMAX</div>
+    </div>
+  </div>
+  <div class="logoutBtn" id="btnLogout">⮜ Déconnexion</div>
+</div>
+
+<div class="soldeContainer" id="solde">Solde : 1000 FCFA</div>
+
+<div class="buttonContainer">
+  <button class="actionButton" id="btnRecharge">Recharger</button>
+  <button class="actionButton" id="btnRetirer">Retirer</button>
+  <button class="actionButton" id="btnHistoriqueSolde">Historique du solde</button>
+  <button class="actionButton" id="btnHistoriqueRecharges">Historique des recharges</button>
+  <button class="actionButton" id="btnHistoriqueRetraits">Historique des retraits</button>
+  <button class="actionButton" id="btnModifierMdp">Modifier mot de passe</button>
+</div>
+
+<!-- Menu fixe -->
+<div class="menuFixe">
+  <div class="boutonMenu" onclick="window.location.href='accueil.html'">🏠<br>Accueil</div>
+  <div class="boutonMenu" onclick="window.location.href='produit.html'">📦<br>Produit</div>
+  <div class="boutonMenu" onclick="window.location.href='equipe.html'">👥<br>Équipe</div>
+  <div class="boutonMenu" onclick="window.location.href='moi.html'">👤<br>Moi</div>
+</div>
+
+<!-- JS intégré -->
+<script>
+const SUPABASE_URL = "https://bokfeyyczhzreolydjly.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJva2ZleXljemh6cmVvbHlkamx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExODgzMDksImV4cCI6MjA4Njc2NDMwOX0.V18FDSX7pLukL8xcqLz1SiCuwSNZnus-RXQoVyJ9LUs";
+
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Utilisateur simulé pour test
+const userId = 1;
+
+// Références boutons
+const btnRecharge = document.getElementById('btnRecharge');
+const btnRetirer = document.getElementById('btnRetirer');
+const btnHistoriqueSolde = document.getElementById('btnHistoriqueSolde');
+const btnHistoriqueRecharges = document.getElementById('btnHistoriqueRecharges');
+const btnHistoriqueRetraits = document.getElementById('btnHistoriqueRetraits');
+const btnModifierMdp = document.getElementById('btnModifierMdp');
+const btnLogout = document.getElementById('btnLogout');
+const soldeElem = document.getElementById('solde');
+const userNumeroElem = document.getElementById('userNumero');
+
+// Charger solde et numéro utilisateur
+async function chargerUtilisateur() {
+  const { data, error } = await supabase
+    .from('users')
+    .select('numero, solde')
+    .eq('id', userId)
+    .single();
+  if(error) { console.log(error); return; }
+  userNumeroElem.textContent = data.numero;
+  soldeElem.textContent = "Solde : " + data.solde + " FCFA";
+}
+
+chargerUtilisateur();
+
+// Actions boutons
+btnRecharge.addEventListener('click', () => { window.location.href='accueil.html'; });
+btnRetirer.addEventListener('click', () => { window.location.href='accueil.html'; });
+btnHistoriqueSolde.addEventListener('click', () => { alert("Afficher l'historique du solde (à intégrer)"); });
+btnHistoriqueRecharges.addEventListener('click', () => { alert("Afficher l'historique des recharges (à intégrer)"); });
+btnHistoriqueRetraits.addEventListener('click', () => { alert("Afficher l'historique des retraits (à intégrer)"); });
+btnModifierMdp.addEventListener('click', () => { alert("Formulaire de modification de mot de passe"); });
+btnLogout.addEventListener('click', () => { alert("Déconnexion effectuée"); window.location.href='connexion.html'; });
+</script>
+
+</body>
+</html>

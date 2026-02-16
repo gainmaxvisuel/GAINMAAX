@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>GAINMAX - Recharge</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/main.js"></script>
+</head>
+<body>
+<h2>Recharge</h2>
+
+<label for="montantRecharge">Montant :</label>
+<input type="number" id="montantRecharge"><br>
+
+<label for="paysRecharge">Pays :</label>
+<select id="paysRecharge">
+  <option value="+226">Burkina Faso</option>
+  <option value="+225">Côte d'Ivoire</option>
+  <option value="+229">Bénin</option>
+  <option value="+237">Cameroun</option>
+  <option value="+243">RDC</option>
+</select><br>
+
+<button onclick="initierRecharge()">Continuer</button>
+
+<div id="rechargeOTP" style="display:none;">
+  <p>Veuillez saisir le code OTP reçu par SMS :</p>
+  <input type="text" id="codeOTP">
+  <p>Numéro ayant effectué le paiement :</p>
+  <input type="text" id="numeroOTP">
+  <button onclick="confirmerRecharge()">Confirmer le paiement</button>
+  <p id="chronoMessage"></p>
+  <p id="chrono">10:00</p>
+</div>
+
+<div id="menuFixe">
+  <div class="boutonMenu" onclick="window.location.href='accueil.html'">🏠<br>Accueil</div>
+  <div class="boutonMenu" onclick="window.location.href='produit.html'">📦<br>Produit</div>
+  <div class="boutonMenu" onclick="window.location.href='equipe.html'">👥<br>Équipe</div>
+  <div class="boutonMenu" onclick="window.location.href='moi.html'">👤<br>Moi</div>
+</div>
+</body>
+</html>

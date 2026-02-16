@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>GAINMAX - Retrait</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/main.js"></script>
+</head>
+<body>
+<h2>Retrait</h2>
+
+<label for="nomBanque">Nom de la banque :</label>
+<input type="text" id="nomBanque"><br>
+
+<label for="numeroBanque">Numéro bancaire :</label>
+<input type="text" id="numeroBanque"><br>
+
+<label for="montantRetrait">Montant :</label>
+<input type="number" id="montantRetrait"><br>
+
+<button onclick="demanderRetrait()">Confirmer le retrait</button>
+<p id="messageRetrait"></p>
+
+<div id="menuFixe">
+  <div class="boutonMenu" onclick="window.location.href='accueil.html'">🏠<br>Accueil</div>
+  <div class="boutonMenu" onclick="window.location.href='produit.html'">📦<br>Produit</div>
+  <div class="boutonMenu" onclick="window.location.href='equipe.html'">👥<br>Équipe</div>
+  <div class="boutonMenu" onclick="window.location.href='moi.html'">👤<br>Moi</div>
+</div>
+</body>
+</html>
